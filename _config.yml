@@ -3,11 +3,11 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
-subtitle: ""
-description: ""
+title: 菟丝子
+subtitle: "贵州菟丝子科技有限公司"
+description: "棒棒哒!"
 keywords:
-author: John Doe
+author: 小红妹
 language: en
 timezone: ""
 
@@ -103,4 +103,10 @@ theme: react
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
-  type: ""
+  - type: git
+    repo:
+      github:
+        url: https://e6be69017ca4eb040da93296aad080c5df0f0a2a@github.com/HaveMoney/HaveMoney.github.io.git
+        branch: master
+server:
+  port: 8000

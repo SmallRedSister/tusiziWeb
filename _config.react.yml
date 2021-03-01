@@ -42,7 +42,8 @@ subscribe: false
 #        tunnel
 #        waves-deep-purple
 #        waves-light-blue
-theme: ring-blue
+theme: tunnel
+# ring-blue
 
 # default general photo for about section
 general-photo: "./assets/images/team/whiteboard.jpg"

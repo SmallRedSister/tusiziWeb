@@ -30,6 +30,7 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - "sakura/**" # 樱花日语分享下载页，原样输出，不套主题
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -107,7 +108,7 @@ deploy:
   - type: git
     repo:
       github:
-        url: https://e6be69017ca4eb040da93296aad080c5df0f0a2a@github.com/HaveMoney/HaveMoney.github.io.git
+        url: https://github.com/HaveMoney/HaveMoney.github.io.git
         branch: master
 server:
   port: 8000

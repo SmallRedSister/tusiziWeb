@@ -36,3 +36,19 @@ $ hexo deploy
 ```
 
 More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
+
+### Clean
+
+```
+$ hexo clean
+```
+
+
+
+```
+$ git config --global core.autocrlf false
+
+注意：
+指令前需要加npx 比如=npx hexo clean
+```
+

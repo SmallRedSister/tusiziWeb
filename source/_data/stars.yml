@@ -1,22 +1,26 @@
-- name: Greg Jason
+- name: 小红妹
   position: CEO
-  photo: ./assets/images/team/greg.jpg
+  photo: ./assets/images/team/ic_ceo.jpg # greg
   detail: |
-    Wherein brought, seas light fowl night fifth god them. Grass heaven seed. Morning living
-    replenish lights i green creepeth winged also called lights said dominion of rule they're.
-    Every can't, spirit replenish night.
-
-    Moving life lights. Abundantly own fourth all moved saw cattle given fourth own may.
-    Creepeth first of moved years form. Given good third to image bearing appear. Grass him
-    place tree set. Upon spirit very let two. Was thing.
+    贵州菟丝子科技有限公司创始人、CEO兼董事长。
+    出生于贵州一个山咔咔里农村人家，半吊子程序员，江湖人称“小红妹”，毕业于贵阳一所普普通通的大学；
+    相对于其他公司的创始人，我更沙雕，更帅，更爱胡思乱想，
+    作为一个95后有志青年，总要搞点事情吧！于是创立了这家公司😄，
+    说实话，上面内容过于胡扯，不过，它能更好的填充内容(*^_^*)，若是对我感兴趣，那么快通过下方的方式联系我吧！
   social:
-    google: "#!"
-    facebook: "#!"
-    pinterest: "#!"
-    twitter: "#!"
-    github:
-    dribbble:
-    vk:
+    github: https://github.com/SmallRedSister
+    csdn: https://blog.csdn.net/L_201607
+    mailbox: L2279833535@163.com
+    qq: tencent://QQInterLive/?Cmd=2&Uin=2279833535
+    personalBlog: https://liaichuan.com
+    BiLiBiLi: https://space.bilibili.com/96203578/#/
+    Weibo: https://weibo.com/5604433427/profile?rightmod=1&wvr=6&mod=personinfo&is_all=1
+    JianShu: https://www.jianshu.com/u/c7034c016763
+    # google: "#!"
+    facebook: 
+    # pinterest: "#!"
+    # twitter: "#!"
+    
 - name: Annie Redhat
   position: VP & Marketing Supervisor
   photo: ./assets/images/team/annie.jpg

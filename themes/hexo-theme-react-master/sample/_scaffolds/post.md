@@ -1,13 +1,9 @@
 ---
 title: {{ title }}
 date: {{ date }}
-client:
-cate:
-task:
+tags:
 author:
 featured: /img/default-new-blog.jpg
 background: /img/default-background.jpg
-section: project
+section: blog
 ---
-
-9876543210最近伟大的项目动态

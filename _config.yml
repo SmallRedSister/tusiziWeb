@@ -3,12 +3,12 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 菟丝子
+title: 菟丝子(tusizi)
 subtitle: "贵州菟丝子科技有限公司"
 description: "棒棒哒!"
 keywords:
-author: 小红妹
-language: en
+author: Guizhou Cuscuta Science and Technology Co., Ltd.
+language: en # zh-CN
 timezone: ""
 
 # URL
@@ -98,7 +98,8 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: react
+theme: hexo-theme-react-master
+# theme: react ----这是老版本
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

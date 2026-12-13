@@ -10,7 +10,7 @@ menu:
     display-name: Services
     external-link:
   prices:
-    display-name:
+    display-name: 
     external-link:
   blog:
     display-name: Blog
@@ -22,15 +22,15 @@ menu:
     display-name: Philosophy
     external-link:
   contact:
-    display-name:
+    display-name:  # Contact
     external-link:
   faqs:
-    display-name: FAQs
+    display-name:  # FAQs
     external-link:
   
 # show the subscribe area
 # default false
-subscribe: false
+subscribe: true
 
 # Available themes:
 #        combustion-purple
@@ -42,10 +42,11 @@ subscribe: false
 #        tunnel
 #        waves-deep-purple
 #        waves-light-blue
-theme: ring-blue
+theme: tunnel
+# theme: ring-blue
 
 # default general photo for about section
-general-photo: "./assets/images/team/whiteboard.jpg"
+general-photo: "./assets/images/team/aboutt_us_bg1.jpg" # whiteboard
 
 # default featured image for posts
 featured: "./img/default-new-blog.jpg"

@@ -1,0 +1,36 @@
+# 推送到 master 后自动构建，发布到 HaveMoney/HaveMoney.github.io（tusizi.net 实际托管的仓库）。
+# 第一次用之前要配一个部署密钥，步骤见 README.md「自动部署」。
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish to GitHub Pages repo
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          external_repository: HaveMoney/HaveMoney.github.io
+          publish_branch: master
+          publish_dir: ./dist
+          cname: tusizi.net
+          commit_message: ${{ github.event.head_commit.message }}

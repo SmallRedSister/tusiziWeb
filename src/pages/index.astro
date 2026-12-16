@@ -1,0 +1,45 @@
+---
+// 根路径：按用户上次选的语言，或浏览器语言，跳到 /zh-hans/、/zh-hant/ 或 /en/。
+// 不支持脚本时显示三个语言入口。
+import '../styles/global.css';
+import { langs, htmlLang, langLabel } from '../i18n';
+const site = Astro.site!;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>菟丝子 Tusizi · 贵州菟丝子科技有限公司</title>
+    <meta name="description" content="贵州菟丝子科技有限公司：天文科普与语言学习应用。Guizhou Cuscuta Science and Technology Co., Ltd." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(`/${l}/`, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <script is:inline>
+      (function () {
+        var pick = null;
+        try { pick = localStorage.getItem('lang'); } catch (e) {}
+        if (!pick) {
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < list.length && !pick; i++) {
+            var l = String(list[i]).toLowerCase();
+            if (/^zh-(tw|hk|mo|hant)/.test(l)) pick = 'zh-hant';
+            else if (l.indexOf('zh') === 0) pick = 'zh-hans';
+            else if (l.indexOf('en') === 0) pick = 'en';
+          }
+        }
+        if (['zh-hans', 'zh-hant', 'en'].indexOf(pick) < 0) pick = 'en';
+        location.replace('/' + pick + '/' + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="wrap section">
+      <h1>菟丝子 Tusizi</h1>
+      <ul>
+        {langs.map((l) => <li><a href={`/${l}/`} hreflang={htmlLang[l]}>{langLabel[l]}</a></li>)}
+      </ul>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+---
+// 旧 Hexo 站的文章网址（/年/月/日/标题/）跳到新的应用页，已经发出去的链接不会断。
+// 静态托管做不了 301，这里用 canonical + meta refresh，搜索引擎会按跳转处理。
+export function getStaticPaths() {
+  // getStaticPaths 会被单独提出来执行，映射表要写在函数里面。
+  const moved: Record<string, string> = {
+    '2021/06/23/星地图': '/zh-hans/apps/starmap/',
+    '2022/05/31/StarMap': '/zh-hans/apps/starmap/',
+    '2021/06/30/樱花日语': '/zh-hans/apps/sakura/',
+    '2021/06/30/世说英语': '/zh-hans/apps/english/',
+    '2021/06/30/画想家': '/zh-hans/apps/paintingboard/',
+    '2021/06/29/你の日记': '/zh-hans/',
+  };
+  return Object.entries(moved).map(([old, to]) => ({ params: { old }, props: { to } }));
+}
+
+const { to } = Astro.props as { to: string };
+const target = new URL(to, Astro.site!).href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <title>页面已搬家</title>
+  </head>
+  <body>
+    <p>页面已搬家：<a href={to}>{target}</a></p>
+  </body>
+</html>

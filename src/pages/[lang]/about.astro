@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, ui, t, type Lang } from '../../i18n';
+import { about, contactEmail } from '../../data/site';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={t(about.title, lang)} description={t(about.paragraphs[0], lang)} path="about/">
+  <div class="wrap section">
+    <h1>{t(about.title, lang)}</h1>
+    <div class="panel">
+      {about.paragraphs.map((p) => <p>{t(p, lang)}</p>)}
+      <p style="margin:0"><strong>{t(ui.company, lang)}</strong></p>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h2>{t(ui.contactTitle, lang)}</h2>
+      <p>{t(ui.contactBody, lang)}</p>
+      <p style="margin:0"><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+    </div>
+  </div>
+</Base>

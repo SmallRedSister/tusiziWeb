@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, ui, t, type Lang } from '../../i18n';
+import { apps } from '../../data/apps';
+import { about, contactEmail } from '../../data/site';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} title={`${t(ui.brand, lang)} · ${t(ui.company, lang)}`} description={t(ui.heroBody, lang)} path="">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{t(ui.heroTitle, lang)}</h1>
+      <p>{t(ui.heroBody, lang)}</p>
+      <a class="button" href="#apps">{t(ui.heroCta, lang)}</a>
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="wrap">
+      <h2>{t(ui.appsTitle, lang)}</h2>
+      <ul class="apps">
+        {
+          apps.map((app) => (
+            <li>
+              <a class="card" href={`/${lang}/apps/${app.slug}/`}>
+                <img class="icon" src={app.icon} alt="" width="64" height="64" loading="lazy" />
+                <div>
+                  <h3>{t(app.name, lang)}</h3>
+                  <p>{t(app.tagline, lang)}</p>
+                  <span class="more">{t(ui.appMore, lang)} →</span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel">
+        <h2>{t(about.title, lang)}</h2>
+        <p>{t(about.paragraphs[0], lang)}</p>
+        <p style="margin:0">
+          {t(ui.contactTitle, lang)}{lang === 'en' ? ': ' : '：'}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

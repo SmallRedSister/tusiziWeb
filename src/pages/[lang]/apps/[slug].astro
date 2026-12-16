@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langs, ui, t, type Lang } from '../../../i18n';
+import { apps, type App } from '../../../data/apps';
+import { contactEmail } from '../../../data/site';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => apps.map((app) => ({ params: { lang, slug: app.slug }, props: { app } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const { app } = Astro.props as { app: App };
+const name = t(app.name, lang);
+const onlyChinese = app.chineseOnly ? t(ui.chineseOnly, lang) : '';
+---
+
+<Base lang={lang} title={name} description={t(app.tagline, lang)} path={`apps/${app.slug}/`}>
+  <div class="wrap">
+    <div class="app-head">
+      <img class="icon" src={app.icon} alt="" width="88" height="88" />
+      <div>
+        <h1>{name}</h1>
+        <p>{t(app.tagline, lang)}</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <p>{t(app.intro, lang)}</p>
+        {onlyChinese && <p class="note">{onlyChinese}</p>}
+        <h2>{t(ui.features, lang)}</h2>
+        <ul class="features">
+          {app.features.map((f) => <li>{t(f, lang)}</li>)}
+        </ul>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h2>{t(ui.download, lang)}</h2>
+          <ul class="stores">
+            {
+              app.stores.map((s) => (
+                <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{t(s.name, lang)}</a> : <span>{t(s.name, lang)}</span>}</li>
+              ))
+            }
+          </ul>
+          <p class="note" style="margin:0">{t(ui.downloadNote, lang)}</p>
+        </div>
+        <div class="panel">
+          <h2>{t(ui.legal, lang)}</h2>
+          {app.privacyUrl && (
+            <p>
+              <a href={app.privacyUrl} rel="noopener" target="_blank">{t(ui.privacy, lang)}</a>
+            </p>
+          )}
+          <p class="note" style="margin:0">
+            {t(ui.contactTitle, lang)}{lang === 'en' ? ': ' : '：'}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

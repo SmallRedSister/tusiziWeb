@@ -278,26 +278,25 @@ summary::-webkit-details-marker {
   }
 }
 
-/* ---------- 头部动画 ---------- */
+/* ---------- 头部动画（沿用旧官网 tunnel 皮肤的样子） ---------- */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 65px);
+  min-height: calc(100svh - 65px);
   display: flex;
   align-items: center;
   overflow: hidden;
   color: #fff;
-  background:
-    radial-gradient(60% 60% at 50% 50%, #2a1f6e 0%, transparent 70%),
-    linear-gradient(135deg, #4c1d95 0%, #1e3a8a 50%, #0e7490 100%);
+  background: #9c27b0;
   isolation: isolate;
+  text-align: center;
 }
 .hero-canvas {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 0.8s ease;
 }
 .hero-canvas.is-ready {
   opacity: 1;
@@ -307,17 +306,41 @@ summary::-webkit-details-marker {
   width: 100% !important;
   height: 100% !important;
 }
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(80% 70% at 30% 55%, rgb(8 10 24 / 0.45) 0%, rgb(8 10 24 / 0.1) 60%, transparent 100%),
-    linear-gradient(180deg, rgb(8 10 24 / 0.35) 0%, transparent 25%, transparent 75%, rgb(8 10 24 / 0.55) 100%);
-}
 .hero-content {
-  padding-top: 96px;
+  padding-top: 72px;
   padding-bottom: 96px;
+}
+.hero h1 {
+  font-size: clamp(34px, 7vw, 80px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin: 0 auto 20px;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.2), 0 2px 24px rgb(40 10 80 / 0.35);
+}
+.hero-sub {
+  display: inline-block;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 600;
+  margin: 0 auto 32px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgb(30 16 70 / 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.hero .button-light {
+  box-shadow: 0 6px 20px rgb(40 10 80 / 0.25);
+}
+.hero .button-ghost {
+  background: rgb(30 16 70 / 0.28);
+  border-color: rgb(255 255 255 / 0.6);
 }
 .eyebrow {
   display: inline-block;
@@ -326,30 +349,9 @@ summary::-webkit-details-marker {
   border: 1px solid rgb(255 255 255 / 0.35);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.08);
-  backdrop-filter: blur(6px);
   font-size: 13px;
   letter-spacing: 0.08em;
   color: rgb(255 255 255 / 0.92);
-}
-.hero h1 {
-  font-size: clamp(36px, 7.4vw, 76px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  max-width: 13em;
-  text-shadow: 0 2px 30px rgb(0 0 0 / 0.35);
-  margin-bottom: 20px;
-}
-.hero-sub {
-  max-width: 34em;
-  font-size: clamp(16px, 2.2vw, 20px);
-  color: rgb(255 255 255 / 0.86);
-  margin-bottom: 32px;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 .hero-scroll {
   position: absolute;

@@ -15,14 +15,12 @@ const lang = Astro.params.lang as Lang;
 const storeCount = (i: number) => apps[i].stores.length;
 ---
 
-<Base lang={lang} title={`${t(ui.brand, lang)} · ${t(ui.company, lang)}`} description={t(ui.heroBody, lang)} path="" overlay>
+<Base lang={lang} title={`${t(ui.brand, lang)} · ${t(ui.company, lang)}`} description={t(ui.heroBody, lang)} path="">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-canvas" data-tunnel></div>
-    <div class="hero-shade"></div>
     <div class="wrap hero-content">
-      <p class="eyebrow">{t(ui.heroEyebrow, lang)}</p>
-      <h1 id="hero-title">{t(ui.heroTitle, lang)}</h1>
-      <p class="hero-sub">{t(ui.heroBody, lang)}</p>
+      <h1 id="hero-title">{t(ui.heroEyebrow, lang)}</h1>
+      <p class="hero-sub">{t(ui.heroTitle, lang)}</p>
       <div class="hero-actions">
         <a class="button button-light" href="#apps">{t(ui.heroCta, lang)}</a>
         <a class="button button-ghost" href="#contact">{t(ui.heroContact, lang)}</a>
@@ -129,12 +127,18 @@ const storeCount = (i: number) => apps[i].stores.length;
   <ContactBand lang={lang} />
 </Base>
 
-<script>
-  // 头部动画按需加载：先显示 CSS 渐变，Three.js 下载好之后再接上。
-  const host = document.querySelector<HTMLElement>('[data-tunnel]');
-  if (host) {
-    const go = () => import('../../scripts/tunnel').then((m) => m.startTunnel(host));
-    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 800 });
-    else setTimeout(go, 200);
-  }
+<script is:inline>
+  // 头部动画：页面渲染后异步加载旧版 three.js r58 和隧道脚本（见 public/js/tunnel.js）。
+  (function () {
+    function load(src, done) {
+      var el = document.createElement('script');
+      el.src = src;
+      el.onload = done;
+      document.body.appendChild(el);
+    }
+    function go() {
+      load('/vendor/three-r58.min.js', function () { load('/js/tunnel.js'); });
+    }
+    go();
+  })();
 </script>

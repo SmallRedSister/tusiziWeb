@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import { langs, htmlLang, langLabel, ui, t, type Lang } from '../i18n';
-import { icp, slogan } from '../data/site';
+import { icp, slogan, contactEmail } from '../data/site';
+import { apps } from '../data/apps';
+import { legalApps, sitePath } from '../legal';
 
 interface Props {
   lang: Lang;
@@ -9,14 +11,23 @@ interface Props {
   description: string;
   /** 不带语言前缀的路径，如 "" 或 "apps/starmap/"。用来生成其他语言的同一页。 */
   path: string;
+  /** 首页：顶栏透明地压在头部动画上，往下滚再变成实色 */
+  overlay?: boolean;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, overlay = false } = Astro.props;
 const site = Astro.site!;
 const href = (l: Lang) => `/${l}/${path}`;
 const canonical = new URL(href(lang), site).href;
 const fullTitle = path === '' ? title : `${title} · ${t(ui.brand, lang)}`;
 const year = new Date().getFullYear();
+const home = `/${lang}/`;
+const nav = [
+  { label: ui.productsKicker, href: `${home}#apps` },
+  { label: ui.navPrinciples, href: `${home}#principles` },
+  { label: ui.navAbout, href: `/${lang}/about/` },
+  { label: ui.navContact, href: `${home}#contact` },
+];
 ---
 
 <!doctype html>
@@ -30,24 +41,25 @@ const year = new Date().getFullYear();
     {langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(href(l), site).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b0d1c" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t(ui.brand, lang)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={htmlLang[lang].replace('-', '_')} />
   </head>
-  <body>
+  <body class:list={[{ 'has-overlay': overlay }]}>
     <a class="skip" href="#main">{t(ui.skip, lang)}</a>
-    <header class="site-header">
+    <header class:list={['site-header', { overlay }]} data-header>
       <div class="wrap bar">
-        <a class="brand" href={`/${lang}/`}>
-          <img src="/favicon.svg" alt="" width="28" height="28" />
+        <a class="brand" href={home}>
+          <img src="/favicon.svg" alt="" width="30" height="30" />
           <span>{t(ui.brand, lang)}</span>
         </a>
-        <nav aria-label={t(ui.navApps, lang)}>
-          <a href={`/${lang}/#apps`}>{t(ui.navApps, lang)}</a>
-          <a href={`/${lang}/about/`}>{t(ui.navAbout, lang)}</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => <a href={item.href}>{t(item.label, lang)}</a>)}
         </nav>
         <details class="lang">
           <summary aria-label={t(ui.language, lang)}>
@@ -66,6 +78,14 @@ const year = new Date().getFullYear();
             }
           </ul>
         </details>
+        <details class="menu">
+          <summary aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </summary>
+          <nav aria-label="Mobile">
+            {nav.map((item) => <a href={item.href}>{t(item.label, lang)}</a>)}
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -74,8 +94,44 @@ const year = new Date().getFullYear();
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
-        <p>© {year} {t(ui.company, lang)} · {t(ui.allRights, lang)}</p>
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href={home}>
+            <img src="/favicon.svg" alt="" width="30" height="30" />
+            <span>{t(ui.brand, lang)}</span>
+          </a>
+          <p>{t(ui.footBlurb, lang)}</p>
+          <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        </div>
+        <div>
+          <h2>{t(ui.footProducts, lang)}</h2>
+          <ul>{apps.map((app) => <li><a href={`/${lang}/apps/${app.slug}/`}>{t(app.name, lang)}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>{t(ui.footCompany, lang)}</h2>
+          <ul>
+            <li><a href={`/${lang}/about/`}>{t(ui.navAbout, lang)}</a></li>
+            <li><a href={`${home}#principles`}>{t(ui.navPrinciples, lang)}</a></li>
+            <li><a href={`${home}#contact`}>{t(ui.navContact, lang)}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{t(ui.footLegal, lang)}</h2>
+          <ul>
+            {
+              apps.map((app) =>
+                legalApps.includes(app.slug) ? (
+                  <li><a href={sitePath(app.slug, lang, 'privacy', 'play')}>{t(app.name, lang)} · {t(ui.privacy, lang)}</a></li>
+                ) : app.privacyUrl ? (
+                  <li><a href={app.privacyUrl} rel="noopener" target="_blank">{t(app.name, lang)} · {t(ui.privacy, lang)}</a></li>
+                ) : null,
+              )
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© {year} {t(ui.company, lang)}</p>
         <p class="footer-meta">
           <span>{t(slogan, lang)} ♡</span>
           <a href={icp.url} rel="noopener" target="_blank">{icp.number}</a>
@@ -90,6 +146,24 @@ const year = new Date().getFullYear();
           try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {}
         }),
       );
+      // 首页顶栏：滚过头部后变成实色
+      (function () {
+        var header = document.querySelector('[data-header].overlay');
+        if (!header) return;
+        var onScroll = function () { header.classList.toggle('solid', window.scrollY > 40); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      })();
+      // 点了菜单里的链接就收起菜单；滚动时淡入的内容
+      document.querySelectorAll('.menu nav a').forEach(function (a) {
+        a.addEventListener('click', function () { a.closest('details').open = false; });
+      });
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+      }
     </script>
   </body>
 </html>

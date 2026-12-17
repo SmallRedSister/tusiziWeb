@@ -1,8 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import AppVisual from '../../../components/AppVisual.astro';
+import ContactBand from '../../../components/ContactBand.astro';
 import { langs, ui, t, type Lang } from '../../../i18n';
 import { apps, type App } from '../../../data/apps';
-import { contactEmail } from '../../../data/site';
 import { legalApps, sitePath } from '../../../legal';
 
 export function getStaticPaths() {
@@ -15,29 +16,36 @@ const name = t(app.name, lang);
 const onlyChinese = app.chineseOnly ? t(ui.chineseOnly, lang) : '';
 const hasLegal = legalApps.includes(app.slug);
 const sep = lang === 'en' ? ': ' : '：';
+const light = app.slug === 'sakura';
 ---
 
 <Base lang={lang} title={name} description={t(app.tagline, lang)} path={`apps/${app.slug}/`}>
-  <div class="wrap">
-    <div class="app-head">
-      <img class="icon" src={app.icon} alt="" width="88" height="88" />
-      <div>
-        <h1>{name}</h1>
-        <p>{t(app.tagline, lang)}</p>
+  <section class:list={['app-hero', { 'app-hero-light': light }]} style={`--from:${app.accent.from};--to:${app.accent.to}`}>
+    <div class="wrap app-hero-grid">
+      <div class="app-hero-text">
+        <a class="crumb" href={`/${lang}/#apps`}>← {t(ui.appsTitle, lang)}</a>
+        <div class="showcase-title">
+          <img class="icon icon-lg" src={app.icon} alt="" width="80" height="80" />
+          <h1>{name}</h1>
+        </div>
+        <p class="app-hero-tagline">{t(app.tagline, lang)}</p>
+        {onlyChinese && <p class="app-hero-note">{onlyChinese}</p>}
       </div>
+      <AppVisual app={app} lang={lang} eager />
     </div>
+  </section>
 
-    <div class="cols">
-      <div class="panel">
-        <p>{t(app.intro, lang)}</p>
-        {onlyChinese && <p class="note">{onlyChinese}</p>}
-        <h2>{t(ui.features, lang)}</h2>
-        <ul class="features">
+  <section class="section">
+    <div class="wrap cols">
+      <div data-reveal>
+        <p class="lead">{t(app.intro, lang)}</p>
+        <h2 class="block-title">{t(ui.features, lang)}</h2>
+        <ul class="checks checks-lg">
           {app.features.map((f) => <li>{t(f, lang)}</li>)}
         </ul>
       </div>
 
-      <aside>
+      <aside class="side" data-reveal>
         <div class="panel">
           <h2>{t(ui.download, lang)}</h2>
           <ul class="stores">
@@ -57,7 +65,7 @@ const sep = lang === 'en' ? ': ' : '：';
                 <li><a href={sitePath(app.slug, lang, 'privacy', 'play')}>{t(ui.privacy, lang)}</a></li>
                 <li><a href={sitePath(app.slug, lang, 'sdk', 'play')}>{t(ui.sdkList, lang)}</a></li>
               </ul>
-              <p class="note">
+              <p class="note" style="margin:0">
                 {t(ui.chinaVersion, lang)}{sep}
                 <a href={sitePath(app.slug, lang, 'privacy', 'china')}>{t(ui.privacy, lang)}</a> ·
                 <a href={sitePath(app.slug, lang, 'sdk', 'china')}>{t(ui.sdkList, lang)}</a>
@@ -65,16 +73,15 @@ const sep = lang === 'en' ? ': ' : '：';
             </>
           ) : (
             app.privacyUrl && (
-              <p>
+              <p style="margin:0">
                 <a href={app.privacyUrl} rel="noopener" target="_blank">{t(ui.privacy, lang)}</a>
               </p>
             )
           )}
-          <p class="note" style="margin:0">
-            {t(ui.contactTitle, lang)}{sep}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-          </p>
         </div>
       </aside>
     </div>
-  </div>
+  </section>
+
+  <ContactBand lang={lang} />
 </Base>

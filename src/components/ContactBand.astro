@@ -1,0 +1,19 @@
+---
+import { contactEmail } from '../data/site';
+import { ui, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="contact-band" id="contact">
+  <div class="wrap contact-inner" data-reveal>
+    <div>
+      <h2>{t(ui.ctaTitle, lang)}</h2>
+      <p>{t(ui.contactBody, lang)}</p>
+    </div>
+    <a class="button button-light" href={`mailto:${contactEmail}`}>{t(ui.ctaButton, lang)}</a>
+  </div>
+</section>

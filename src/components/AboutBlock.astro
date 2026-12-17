@@ -1,0 +1,50 @@
+---
+// 关于我们：办公室照片 + 创始人卡片 + 公司信息。首页和“关于我们”页共用。
+import { about, contactEmail } from '../data/site';
+import { ui, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  heading?: 'h1' | 'h2';
+}
+const { lang, heading = 'h2' } = Astro.props;
+const H = heading;
+const f = about.founder;
+---
+
+<div class="about-grid">
+  <div class="about-text" data-reveal>
+    <p class="kicker">{t(ui.aboutKicker, lang)}</p>
+    <H class="section-title">{t(about.lead, lang)}</H>
+    {about.paragraphs.map((p) => <p class="lead-muted">{t(p, lang)}</p>)}
+    <dl class="facts">
+      {
+        about.facts.map((fact) => (
+          <div>
+            <dt>{t(fact.label, lang)}</dt>
+            <dd>{t(fact.value, lang)}</dd>
+          </div>
+        ))
+      }
+      <div>
+        <dt>{t(ui.contactTitle, lang)}</dt>
+        <dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd>
+      </div>
+    </dl>
+  </div>
+
+  <figure class="office" data-reveal>
+    <img src={about.officePhoto} alt={t(about.officeAlt, lang)} width="1200" height="554" loading="lazy" decoding="async" />
+  </figure>
+
+  <article class="founder" data-reveal>
+    <img src={f.photo} alt={t(f.name, lang)} width="900" height="506" loading="lazy" decoding="async" />
+    <div class="founder-body">
+      <p class="kicker">{t(ui.founderKicker, lang)}</p>
+      <h3>{t(f.name, lang)}</h3>
+      <p class="role">{t(f.role, lang)}</p>
+      <p>{t(f.bio, lang)}</p>
+      <a class="text-link" href={f.github} rel="noopener" target="_blank">GitHub →</a>
+    </div>
+  </article>
+</div>

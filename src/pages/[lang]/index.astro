@@ -1,56 +1,106 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AppVisual from '../../components/AppVisual.astro';
+import AboutBlock from '../../components/AboutBlock.astro';
+import ContactBand from '../../components/ContactBand.astro';
 import { langs, ui, t, type Lang } from '../../i18n';
 import { apps } from '../../data/apps';
-import { about, contactEmail } from '../../data/site';
+import { principles, slogan } from '../../data/site';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
+const storeCount = (i: number) => apps[i].stores.length;
 ---
 
-<Base lang={lang} title={`${t(ui.brand, lang)} · ${t(ui.company, lang)}`} description={t(ui.heroBody, lang)} path="">
-  <section class="hero">
+<Base lang={lang} title={`${t(ui.brand, lang)} · ${t(ui.company, lang)}`} description={t(ui.heroBody, lang)} path="" overlay>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-canvas" data-tunnel></div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-content">
+      <p class="eyebrow">{t(ui.heroEyebrow, lang)}</p>
+      <h1 id="hero-title">{t(ui.heroTitle, lang)}</h1>
+      <p class="hero-sub">{t(ui.heroBody, lang)}</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#apps">{t(ui.heroCta, lang)}</a>
+        <a class="button button-ghost" href="#contact">{t(ui.heroContact, lang)}</a>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#apps" aria-label={t(ui.heroCta, lang)}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <section class="section products" id="apps">
     <div class="wrap">
-      <h1>{t(ui.heroTitle, lang)}</h1>
-      <p>{t(ui.heroBody, lang)}</p>
-      <a class="button" href="#apps">{t(ui.heroCta, lang)}</a>
+      <header class="section-head" data-reveal>
+        <p class="kicker">{t(ui.productsKicker, lang)}</p>
+        <h2 class="section-title">{t(ui.appsTitle, lang)}</h2>
+        <p class="lead-muted">{t(ui.productsBody, lang)}</p>
+      </header>
+
+      {
+        apps.map((app, i) => (
+          <article class:list={['showcase', { flip: i % 2 === 1 }]} data-reveal>
+            <AppVisual app={app} lang={lang} />
+            <div class="showcase-text">
+              <div class="showcase-title">
+                <img class="icon" src={app.icon} alt="" width="56" height="56" loading="lazy" />
+                <h3>{t(app.name, lang)}</h3>
+              </div>
+              <p class="showcase-tagline">{t(app.tagline, lang)}</p>
+              <ul class="checks">
+                {app.highlights.map((h) => <li>{t(h, lang)}</li>)}
+              </ul>
+              <div class="showcase-actions">
+                <a class="button" href={`/${lang}/apps/${app.slug}/`}>{t(ui.appMore, lang)}</a>
+                <span class="note">{t(ui.getApp, lang)}{lang === 'en' ? ': ' : '：'}{app.stores.slice(0, 3).map((st) => t(st.name, lang)).join(lang === 'en' ? ', ' : '、')}{storeCount(i) > 3 ? (lang === 'en' ? '…' : '等') : ''}</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
 
-  <section class="section" id="apps">
+  <section class="section principles" id="principles">
     <div class="wrap">
-      <h2>{t(ui.appsTitle, lang)}</h2>
-      <ul class="apps">
+      <header class="section-head" data-reveal>
+        <p class="kicker">{t(ui.principlesKicker, lang)}</p>
+        <h2 class="section-title">{t(slogan, lang)}</h2>
+      </header>
+      <ol class="principle-grid">
         {
-          apps.map((app) => (
-            <li>
-              <a class="card" href={`/${lang}/apps/${app.slug}/`}>
-                <img class="icon" src={app.icon} alt="" width="64" height="64" loading="lazy" />
-                <div>
-                  <h3>{t(app.name, lang)}</h3>
-                  <p>{t(app.tagline, lang)}</p>
-                  <span class="more">{t(ui.appMore, lang)} →</span>
-                </div>
-              </a>
+          principles.map((p, i) => (
+            <li class="principle" data-reveal>
+              <span class="principle-num">0{i + 1}</span>
+              <p class="principle-word">{t(p.word, lang)}</p>
+              <h3>{t(p.title, lang)}</h3>
+              <p>{t(p.body, lang)}</p>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section about-section" id="about">
     <div class="wrap">
-      <div class="panel">
-        <h2>{t(about.title, lang)}</h2>
-        <p>{t(about.paragraphs[0], lang)}</p>
-        <p style="margin:0">
-          {t(ui.contactTitle, lang)}{lang === 'en' ? ': ' : '：'}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-        </p>
-      </div>
+      <AboutBlock lang={lang} />
     </div>
   </section>
+
+  <ContactBand lang={lang} />
 </Base>
+
+<script>
+  // 头部动画按需加载：先显示 CSS 渐变，Three.js 下载好之后再接上。
+  const host = document.querySelector<HTMLElement>('[data-tunnel]');
+  if (host) {
+    const go = () => import('../../scripts/tunnel').then((m) => m.startTunnel(host));
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 800 });
+    else setTimeout(go, 200);
+  }
+</script>

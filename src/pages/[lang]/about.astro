@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AboutBlock from '../../components/AboutBlock.astro';
+import ContactBand from '../../components/ContactBand.astro';
 import { langs, ui, t, type Lang } from '../../i18n';
-import { about, contactEmail } from '../../data/site';
+import { about, principles, slogan } from '../../data/site';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -11,16 +13,39 @@ const lang = Astro.params.lang as Lang;
 ---
 
 <Base lang={lang} title={t(about.title, lang)} description={t(about.paragraphs[0], lang)} path="about/">
-  <div class="wrap section">
-    <h1>{t(about.title, lang)}</h1>
-    <div class="panel">
-      {about.paragraphs.map((p) => <p>{t(p, lang)}</p>)}
-      <p style="margin:0"><strong>{t(ui.company, lang)}</strong></p>
+  <section class="page-band">
+    <div class="wrap">
+      <p class="eyebrow">{t(ui.heroEyebrow, lang)}</p>
+      <p class="page-band-title">{t(about.title, lang)}</p>
     </div>
-    <div class="panel" style="margin-top:16px">
-      <h2>{t(ui.contactTitle, lang)}</h2>
-      <p>{t(ui.contactBody, lang)}</p>
-      <p style="margin:0"><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <AboutBlock lang={lang} heading="h1" />
     </div>
-  </div>
+  </section>
+
+  <section class="section principles">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">{t(ui.principlesKicker, lang)}</p>
+        <h2 class="section-title">{t(slogan, lang)}</h2>
+      </header>
+      <ol class="principle-grid">
+        {
+          principles.map((p, i) => (
+            <li class="principle" data-reveal>
+              <span class="principle-num">0{i + 1}</span>
+              <p class="principle-word">{t(p.word, lang)}</p>
+              <h3>{t(p.title, lang)}</h3>
+              <p>{t(p.body, lang)}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <ContactBand lang={lang} />
 </Base>

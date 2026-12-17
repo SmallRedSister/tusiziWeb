@@ -1,0 +1,34 @@
+---
+// 应用的展示图：有截图就排成三台错落的手机，没有截图就在品牌色底上放大图标。
+import type { App } from '../data/apps';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  app: App;
+  lang: Lang;
+  /** 在页面首屏时立即加载图片 */
+  eager?: boolean;
+}
+const { app, lang, eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+const name = t(app.name, lang);
+const style = `--from:${app.accent.from};--to:${app.accent.to}`;
+---
+
+<div class:list={['visual', { 'has-shots': app.shots.length > 0 }]} style={style}>
+  {
+    app.shots.length > 0 ? (
+      <div class="phones">
+        {app.shots.slice(0, 3).map((src, i) => (
+          <figure class={`phone phone-${i}`}>
+            <img src={src} alt={i === 0 ? name : ''} width="540" height="1200" loading={loading} decoding="async" />
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="badge">
+        <img src={app.icon} alt={name} width="160" height="160" loading={loading} />
+      </div>
+    )
+  }
+</div>

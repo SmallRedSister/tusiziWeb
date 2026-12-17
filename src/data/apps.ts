@@ -8,7 +8,14 @@ export type App = {
   name: Text;
   tagline: Text;
   intro: Text;
+  /** 首页展示用的三条亮点，短一些 */
+  highlights: Text[];
+  /** 应用页的完整功能列表 */
   features: Text[];
+  /** 品牌色：首页展示区和应用页头部的底色 */
+  accent: { from: string; to: string };
+  /** 手机截图（竖屏，9:20），没有就用图标展示 */
+  shots: string[];
   /** 应用界面只有简体中文时为 true，英文、繁体页会加一句提示。 */
   chineseOnly: boolean;
   stores: Store[];
@@ -22,6 +29,8 @@ const store = {
   huawei: s('华为应用市场', '華為應用市場', 'Huawei AppGallery'),
   xiaomi: s('小米应用商店', '小米應用商店', 'Xiaomi GetApps'),
   vivo: s('vivo 应用商店', 'vivo 應用商店', 'vivo App Store'),
+  oppo: s('OPPO 软件商店', 'OPPO 軟體商店', 'OPPO App Market'),
+  honor: s('荣耀应用市场', '榮耀應用市場', 'Honor App Market'),
   coolapk: s('酷安', '酷安', 'Coolapk'),
   baidu: s('百度手机助手', '百度手機助手', 'Baidu Mobile Assistant'),
   tencent: s('应用宝', '應用寶', 'Tencent MyApp'),
@@ -42,6 +51,11 @@ export const apps: App[] = [
       '星地圖是一款以地球為起點、帶你逛宇宙的天文科普應用。不用註冊，打開就能看。',
       'Star Map starts on Earth and takes you out into the universe. No account needed.',
     ),
+    highlights: [
+      s('按你的位置，算出今晚行星的方向和高度', '按你的位置，算出今晚行星的方向和高度', 'Planet directions and altitudes for your location tonight'),
+      s('5044 颗恒星、88 星座、312 个中国星官，离线可用', '5044 顆恆星、88 星座、312 個中國星官，離線可用', '5,044 stars, 88 constellations, 312 Chinese asterisms, offline'),
+      s('巡天实拍、实时云图、空间站过境和整个地球', '巡天實拍、即時雲圖、太空站過境和整個地球', 'Survey images, live clouds, space station passes, the whole Earth'),
+    ],
     features: [
       s(
         '今晚看什么：按你的位置算出行星的方向和高度、月相，每天一张 NASA 天文图',
@@ -69,6 +83,8 @@ export const apps: App[] = [
         'Earth: cloud maps, space station passes, earthquakes, typhoon tracks and whole-Earth photos',
       ),
     ],
+    accent: { from: '#0b1030', to: '#1d2a6b' },
+    shots: ['/img/shots/starmap-home.webp', '/img/shots/starmap-dome.webp', '/img/shots/starmap-m31.webp'],
     chineseOnly: false,
     stores: [
       { name: store.huawei, url: 'https://appgallery.huawei.com/app/C106452101' },
@@ -78,41 +94,73 @@ export const apps: App[] = [
     ],
   },
   {
+    slug: 'english',
+    icon: '/img/apps/english.png',
+    name: s('世说英语', '世說英語', 'World English'),
+    tagline: s(
+      '看词会读，听音会拼。每天 6 分钟，重建你的英语发音。',
+      '看詞會讀，聽音會拼。每天 6 分鐘，重建你的英語發音。',
+      'Read any word, spell what you hear. Six minutes a day to rebuild your English pronunciation.',
+    ),
+    intro: s(
+      '世说英语给想把发音补回来的成年人：从 26 个字母的发音开始，把音标和自然拼读串成一条完整的学习路线，每天一课，约 6 分钟。',
+      '世說英語給想把發音補回來的成年人：從 26 個字母的發音開始，把音標和自然拼讀串成一條完整的學習路線，每天一課，約 6 分鐘。',
+      'World English is for adults who want to fix their pronunciation. It starts from the sounds of the 26 letters and links phonetics and phonics into one path: one lesson a day, about six minutes.',
+    ),
+    highlights: [
+      s('95 课系统课程，每课四步：预览、声音卡、短句、小测', '95 課系統課程，每課四步：預覽、聲音卡、短句、小測', '95 lessons, four steps each: preview, sound card, sentence, quiz'),
+      s('48 个音标配口型图，107 条自然拼读规则', '48 個音標配口型圖，107 條自然拼讀規則', '48 IPA sounds with mouth diagrams and 107 phonics rules'),
+      s('任意单词一键拆读，告诉你每个字母块读什么', '任意單詞一鍵拆讀，告訴你每個字母塊讀什麼', 'Break down any word into the sound of each letter group'),
+    ],
+    features: [
+      s('每天一课：95 课从字母发音、短元音到长元音和字母组合，循序渐进', '每天一課：95 課從字母發音、短元音到長元音和字母組合，循序漸進', 'A lesson a day: 95 lessons from letter sounds and short vowels to long vowels and letter teams'),
+      s('48 个音标：口型示意图、舌位唇形要点、例词发音和常见拼写', '48 個音標：口型示意圖、舌位唇形要點、例詞發音和常見拼寫', '48 IPA sounds: mouth diagrams, tongue and lip tips, example words and common spellings'),
+      s('107 条自然拼读规则，分 16 类，每条配例词和发音', '107 條自然拼讀規則，分 16 類，每條配例詞和發音', '107 phonics rules in 16 groups, each with examples and audio'),
+      s('单词拆读：输入任意单词，逐个字母块告诉你读什么音、为什么这么读', '單詞拆讀：輸入任意單詞，逐個字母塊告訴你讀什麼音、為什麼這麼讀', 'Word decoder: type any word to see what each letter group says and why'),
+      s('查词与背词：英美音标、双语例句、词根词缀、词书和错词本', '查詞與背詞：英美音標、雙語例句、詞根詞綴、詞書和錯詞本', 'Dictionary and word lists: UK/US pronunciation, bilingual examples, roots and affixes, review lists'),
+      s('无需注册，课程随安装包提供，大部分功能可离线使用', '無需註冊，課程隨安裝包提供，大部分功能可離線使用', 'No sign-up; lessons ship with the app and most features work offline'),
+    ],
+    accent: { from: '#14213d', to: '#2b3a67' },
+    shots: ['/img/shots/english-home.webp', '/img/shots/english-lesson_card.webp', '/img/shots/english-ipa_detail.webp'],
+    chineseOnly: true,
+    stores: [
+      { name: store.huawei, url: 'https://appgallery.huawei.com/app/C104140865' },
+      { name: store.xiaomi },
+      { name: store.oppo },
+      { name: store.vivo, url: 'https://info.appstore.vivo.com.cn/detail/3082490' },
+      { name: store.honor },
+      { name: store.tencent },
+    ],
+  },
+  {
     slug: 'sakura',
     icon: '/img/apps/sakura.png',
     name: s('樱花日语', '櫻花日語', 'Sakura Japanese'),
     tagline: s(
-      '五十音、单词、语法，日语入门慢慢来。',
-      '五十音、單字、文法，日語入門慢慢來。',
-      'Kana, vocabulary and grammar for Japanese beginners.',
+      '日语入门、词本与每日学习计划。今天学什么，打开就知道。',
+      '日語入門、詞本與每日學習計畫。今天學什麼，打開就知道。',
+      'Japanese for beginners, with a word book and a daily study plan.',
     ),
     intro: s(
-      '樱花日语是一个简单的日语学习和单词记忆应用，收录了常见日语教材的词库，帮初学者从五十音开始。',
-      '櫻花日語是一個簡單的日語學習和單字記憶應用，收錄了常見日語教材的詞庫，幫初學者從五十音開始。',
-      'Sakura Japanese is a simple app for learning Japanese and memorizing words. It includes vocabulary from popular textbooks and starts beginners with kana.',
+      '樱花日语帮你从五十音开始，把教材词汇、分级单词、听读和翻译放进一个每天能执行的学习计划里。',
+      '櫻花日語幫你從五十音開始，把教材詞彙、分級單字、聽讀和翻譯放進一個每天能執行的學習計畫裡。',
+      'Sakura Japanese starts you with kana and puts textbook vocabulary, JLPT word lists, listening, reading and translation into a plan you can follow every day.',
     ),
-    features: [
-      s(
-        '五十音图：平假名、片假名的发音和笔顺，分清音、浊音、拗音',
-        '五十音圖：平假名、片假名的發音和筆順，分清音、濁音、拗音',
-        'Kana chart: hiragana and katakana with audio and stroke order',
-      ),
-      s(
-        '单词：新版标准日本语、大家的日本语、新编日语等教材词库，可以点读',
-        '單字：新版標準日本語、大家的日本語、新編日語等教材詞庫，可以點讀',
-        'Vocabulary from popular Japanese textbooks, with audio for every word',
-      ),
-      s(
-        '语法：新标准日语初、中、高级语法总结',
-        '文法：新標準日語初、中、高級文法總結',
-        'Grammar notes for beginner, intermediate and advanced levels',
-      ),
-      s(
-        '练习：假名小游戏、N1 单词训练、听力和动漫经典台词',
-        '練習：假名小遊戲、N1 單字訓練、聽力和動漫經典台詞',
-        'Practice: kana games, JLPT N1 vocabulary drills, listening and anime lines',
-      ),
+    highlights: [
+      s('学习计划：按你每天的时间排好今天的一小步', '學習計畫：按你每天的時間排好今天的一小步', 'A study plan that fits the time you have each day'),
+      s('花间词本：遇到的词留在手机里，按记忆复习', '花間詞本：遇到的詞留在手機裡，按記憶複習', 'A word book on your phone, reviewed by memory curve'),
+      s('五十音、教材词库、N1–N5、翻译注音', '五十音、教材詞庫、N1–N5、翻譯注音', 'Kana, textbook vocabulary, JLPT N1–N5, translation with furigana'),
     ],
+    features: [
+      s('学习计划：按每天可学的时间排出今天的任务，到点提醒', '學習計畫：按每天可學的時間排出今天的任務，到點提醒', 'Study plan: today’s tasks based on the time you have, with reminders'),
+      s('花间词本：单词、释义、例句和进度保存在本机，按遗忘复习', '花間詞本：單字、釋義、例句和進度保存在本機，按遺忘複習', 'Word book: words, meanings, examples and progress stay on your phone, reviewed before you forget'),
+      s('语法单词：常见教材按课查词，N1–N5 分级，语法整理和高频动词', '文法單字：常見教材按課查詞，N1–N5 分級，文法整理和高頻動詞', 'Grammar and vocabulary: textbook lessons, JLPT N1–N5 levels, grammar notes and common verbs'),
+      s('听力阅读：每日一句、常用短句、阅读和听力素材', '聽力閱讀：每日一句、常用短句、閱讀和聽力素材', 'Listening and reading: a daily sentence, common phrases and practice material'),
+      s('五十音：平假名、片假名的发音和笔顺，跟读和小练习', '五十音：平假名、片假名的發音和筆順，跟讀和小練習', 'Kana: hiragana and katakana sounds and stroke order, with practice'),
+      s('翻译：中日英互译，日文可显示假名注音并朗读', '翻譯：中日英互譯，日文可顯示假名注音並朗讀', 'Translation between Chinese, Japanese and English, with furigana and audio'),
+    ],
+    accent: { from: '#f6d7de', to: '#e9a3b3' },
+    shots: [],
     chineseOnly: true,
     stores: [
       { name: store.huawei },
@@ -125,41 +173,9 @@ export const apps: App[] = [
       'https://liaichuan.com/2019/07/25/%E6%A8%B1%E8%8A%B1%E6%97%A5%E8%AF%AD%E5%AE%98%E6%96%B9%E9%9A%90%E7%A7%81%E5%A3%B0%E6%98%8E/',
   },
   {
-    slug: 'english',
-    icon: '/img/apps/english.png',
-    name: s('世说英语', '世說英語', 'World English'),
-    tagline: s(
-      '音标、查词、翻译和考试词库，随时随地免费学英语。',
-      '音標、查詞、翻譯和考試詞庫，隨時隨地免費學英語。',
-      'Phonetics, dictionary, translation and exam word lists, free.',
-    ),
-    intro: s(
-      '世说英语是一款免费的英语学习应用，从国际音标到四六级、考研、雅思和托福词汇都能练。',
-      '世說英語是一款免費的英語學習應用，從國際音標到四六級、考研、雅思和托福詞彙都能練。',
-      'World English is a free English learning app for Chinese speakers, from phonetic symbols to CET, IELTS and TOEFL vocabulary.',
-    ),
-    features: [
-      s('国际音标：48 个音标的发音方法和规则', '國際音標：48 個音標的發音方法和規則', 'All 48 IPA sounds with pronunciation tips'),
-      s('查词和双语互译，带单词发音', '查詞和雙語互譯，帶單字發音', 'Dictionary and bilingual translation with audio'),
-      s(
-        '核心词库：中考、高考、四六级、考研、专四专八、雅思、托福',
-        '核心詞庫：中考、高考、四六級、考研、專四專八、雅思、托福',
-        'Word lists for school exams, CET-4/6, postgraduate exams, IELTS and TOEFL',
-      ),
-      s('专项训练：选词、听音选意和拼写', '專項訓練：選詞、聽音選意和拼寫', 'Drills: word choice, listening and spelling'),
-    ],
-    chineseOnly: true,
-    stores: [
-      { name: store.huawei, url: 'https://appgallery.huawei.com/app/C104140865' },
-      { name: store.vivo, url: 'https://info.appstore.vivo.com.cn/detail/3082490' },
-      { name: store.xiaomi },
-      { name: store.baidu },
-    ],
-  },
-  {
     slug: 'paintingboard',
     icon: '/img/apps/paintingboard.png',
-    name: s('画想家', '畫想家', 'Sketch Dreamer'),
+    name: s('画想家', '畫想家', 'ImagiCanvas'),
     tagline: s(
       '轻巧的手机画板：绘图、练字、涂鸦都能做。',
       '輕巧的手機畫板：繪圖、練字、塗鴉都能做。',
@@ -168,8 +184,13 @@ export const apps: App[] = [
     intro: s(
       '画想家是一款占用空间小的手机绘画板，适合随手画、练签名和在照片上涂鸦。',
       '畫想家是一款佔用空間小的手機繪畫板，適合隨手畫、練簽名和在照片上塗鴉。',
-      'Sketch Dreamer is a small drawing app for quick sketches, signature practice and doodling on photos.',
+      'ImagiCanvas is a small drawing app for quick sketches, signature practice and doodling on photos.',
     ),
+    highlights: [
+      s('曲线、直线和各种形状，保存后可以继续编辑', '曲線、直線和各種形狀，儲存後可以繼續編輯', 'Curves, lines and shapes; reopen saved work to keep editing'),
+      s('空白和田字格两种纸，练签名、练字', '空白和田字格兩種紙，練簽名、練字', 'Blank and grid paper for handwriting practice'),
+      s('上百种贴图，在照片上涂鸦、填色、加文字', '上百種貼圖，在照片上塗鴉、填色、加文字', 'Hundreds of stickers, doodles, fill and text on photos'),
+    ],
     features: [
       s(
         '画板：曲线、直线、矩形、圆形和多边形，可设颜色和粗细，保存后可继续编辑',
@@ -183,6 +204,8 @@ export const apps: App[] = [
         'Doodles: hundreds of stickers, photo backgrounds, fill and text tools',
       ),
     ],
+    accent: { from: '#2d2a4a', to: '#6a4c93' },
+    shots: [],
     chineseOnly: true,
     stores: [
       { name: store.huawei, url: 'https://appgallery.huawei.com/app/C102380885' },

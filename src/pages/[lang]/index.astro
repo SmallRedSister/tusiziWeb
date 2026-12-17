@@ -5,7 +5,7 @@ import AboutBlock from '../../components/AboutBlock.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { langs, ui, t, type Lang } from '../../i18n';
 import { apps } from '../../data/apps';
-import { principles, slogan } from '../../data/site';
+import { principles, slogan, aiWork } from '../../data/site';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -83,6 +83,40 @@ const storeCount = (i: number) => apps[i].stores.length;
           ))
         }
       </ol>
+    </div>
+  </section>
+
+  <section class="section ai-section" id="ai">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker kicker-light">{t(ui.aiKicker, lang)}</p>
+        <h2 class="section-title">{t(aiWork.title, lang)}</h2>
+        <p class="ai-lead">{t(aiWork.lead, lang)}</p>
+      </header>
+      <ol class="ai-grid">
+        {
+          aiWork.cards.map((c, i) => (
+            <li class="ai-card" data-reveal>
+              <span class="ai-num">0{i + 1}</span>
+              <h3>{t(c.title, lang)}</h3>
+              <p>{t(c.body, lang)}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="ai-limits" data-reveal>
+        <h3>{t(aiWork.limitsTitle, lang)}</h3>
+        <ul>
+          {
+            aiWork.limits.map((l) => (
+              <li>
+                <strong>{t(l.title, lang)}</strong>
+                <span>{t(l.body, lang)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 

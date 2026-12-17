@@ -39,8 +39,8 @@ export const ui = {
     en: 'Small, useful apps for learning and curiosity',
   },
   heroBody: {
-    'zh-hans': '我们是一支独立的移动应用团队，专注天文科普和语言学习。不用注册，打开就能用。',
-    'zh-hant': '我們是一支獨立的行動應用團隊，專注天文科普和語言學習。不用註冊，打開就能用。',
+    'zh-hans': '我们是一家独立的移动应用公司，专注天文科普和语言学习。不用注册，打开就能用。',
+    'zh-hant': '我們是一家獨立的行動應用公司，專注天文科普和語言學習。不用註冊，打開就能用。',
     en: 'We are an independent mobile app studio focused on astronomy and language learning. No sign-up needed: open the app and start.',
   },
   heroCta: { 'zh-hans': '看看我们的应用', 'zh-hant': '看看我們的應用', en: 'See our apps' },
@@ -109,6 +109,7 @@ export const ui = {
     'zh-hant': '做小而好用的學習與科普應用。',
     en: 'Small, useful apps for learning and curiosity.',
   },
+  aiKicker: { 'zh-hans': '我们怎么工作', 'zh-hant': '我們怎麼工作', en: 'How we work' },
   getApp: { 'zh-hans': '下载渠道', 'zh-hant': '下載渠道', en: 'Where to get it' },
   backHome: { 'zh-hans': '返回首页', 'zh-hant': '返回首頁', en: 'Back to home' },
 } satisfies Record<string, Text>;

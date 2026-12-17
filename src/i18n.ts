@@ -67,5 +67,24 @@ export const ui = {
     en: 'For app support, partnerships or copyright matters, email us.',
   },
   allRights: { 'zh-hans': '保留所有权利', 'zh-hant': '保留所有權利', en: 'All rights reserved' },
+  sdkList: { 'zh-hans': '第三方 SDK 清单', 'zh-hant': '第三方 SDK 清單', en: 'Third-party SDK list' },
+  updated: { 'zh-hans': '更新日期', 'zh-hant': '更新日期', en: 'Last updated' },
+  playVersion: {
+    'zh-hans': 'Google Play 和海外版',
+    'zh-hant': 'Google Play 和海外版',
+    en: 'Google Play and international version',
+  },
+  chinaVersion: {
+    'zh-hans': '中国大陆应用商店版',
+    'zh-hant': '中國大陸應用商店版',
+    en: 'Mainland China app store version',
+  },
+  versionNote: {
+    'zh-hans': '本应用在 Google Play 和中国大陆应用商店使用不同的广告服务，两个版本的文档分开列出。',
+    'zh-hant': '本應用在 Google Play 和中國大陸應用商店使用不同的廣告服務，兩個版本的文件分開列出。',
+    en: 'This app uses different ad services on Google Play and in mainland China app stores, so each version has its own document.',
+  },
+  thisPage: { 'zh-hans': '本页', 'zh-hant': '本頁', en: 'This page' },
+  otherVersion: { 'zh-hans': '另一个版本', 'zh-hant': '另一個版本', en: 'Other version' },
   backHome: { 'zh-hans': '返回首页', 'zh-hant': '返回首頁', en: 'Back to home' },
 } satisfies Record<string, Text>;

@@ -22,6 +22,7 @@ npm run preview    # 预览 dist/
 | 导航、按钮、标题等界面文字 | `src/i18n.ts` 里的 `ui` |
 | 样式 | `src/styles/global.css` |
 | 应用图标 | `public/img/apps/` |
+| 隐私政策、第三方 SDK 清单 | `src/content/legal/<应用>/<语言>/privacy.md`、`sdk.md`，见下面「法律文档」 |
 
 每段文字都要写三种语言（`zh-hans`、`zh-hant`、`en`），漏了一种构建会报类型错误。
 
@@ -35,6 +36,30 @@ npm run preview    # 预览 dist/
 - `/app-ads.txt` AdMob 验证文件，**不要删**
 - `public/CNAME` 自定义域名，**不要删**
 - 旧 Hexo 文章网址（如 `/2021/06/23/星地图/`）会跳到对应的新应用页，映射在 `src/pages/[...old].astro`
+
+## 法律文档（隐私政策、SDK 清单）
+
+`src/content/legal/<应用>/<语言>/` 下的 Markdown 是**唯一的源文件**，官网页面和 App 内置文件都从它生成，不要在 App 里另写一份。
+
+- 同一份文件里用 `<!-- china --> … <!-- /china -->`、`<!-- play --> … <!-- /play -->` 区分国内商店版和 Google Play 版，可以在一行中间用
+- `{{email}}`、`{{site}}` 是联系邮箱和官网；`{{privacy}}`、`{{sdk}}` 指向同一版本的另一份文档
+- 改内容时同时改 `updated:` 日期，三种语言都要改
+- 少了某种语言或某份文档，构建会直接失败
+
+生成的网址：
+
+| | Google Play 和海外版 | 中国大陆应用商店版 |
+|---|---|---|
+| 官网页面 | `/<语言>/apps/<应用>/privacy/` | `/<语言>/apps/<应用>/privacy/china/` |
+| App 内置版 | `/embed/<应用>/play/<语言>/privacy.html` | `/embed/<应用>/china/<语言>/privacy.html` |
+
+SDK 清单把 `privacy` 换成 `sdk`。
+
+改完的流程：
+
+1. 推送到 master，等自动部署完成
+2. 在 StarMap 里运行 `./gradlew syncLegal`，把 App 内置版下载到 `app/src/<渠道>/assets/legal/<语言>/`
+3. 用 `git diff` 看改了什么，随下一个版本提交
 
 ## 自动部署
 

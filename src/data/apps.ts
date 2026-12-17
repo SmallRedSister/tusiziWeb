@@ -12,7 +12,7 @@ export type App = {
   /** 应用界面只有简体中文时为 true，英文、繁体页会加一句提示。 */
   chineseOnly: boolean;
   stores: Store[];
-  /** 暂时还是旧博客上的地址。第二步会换成本站的 /<lang>/<slug>/privacy/。 */
+  /** 还没把法律文档搬到 src/content/legal/<slug>/ 的应用，填旧的隐私政策地址。搬过来之后删掉这一项。 */
   privacyUrl?: string;
 };
 
@@ -76,7 +76,6 @@ export const apps: App[] = [
       { name: store.xiaomi },
       { name: store.baidu },
     ],
-    privacyUrl: 'https://liaichuan.com/2022/05/13/StarMapPrivacyPolicy/',
   },
   {
     slug: 'sakura',

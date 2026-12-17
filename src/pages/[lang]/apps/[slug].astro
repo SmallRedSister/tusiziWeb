@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { langs, ui, t, type Lang } from '../../../i18n';
 import { apps, type App } from '../../../data/apps';
 import { contactEmail } from '../../../data/site';
+import { legalApps, sitePath } from '../../../legal';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => apps.map((app) => ({ params: { lang, slug: app.slug }, props: { app } })));
@@ -12,6 +13,8 @@ const lang = Astro.params.lang as Lang;
 const { app } = Astro.props as { app: App };
 const name = t(app.name, lang);
 const onlyChinese = app.chineseOnly ? t(ui.chineseOnly, lang) : '';
+const hasLegal = legalApps.includes(app.slug);
+const sep = lang === 'en' ? ': ' : '：';
 ---
 
 <Base lang={lang} title={name} description={t(app.tagline, lang)} path={`apps/${app.slug}/`}>
@@ -48,13 +51,27 @@ const onlyChinese = app.chineseOnly ? t(ui.chineseOnly, lang) : '';
         </div>
         <div class="panel">
           <h2>{t(ui.legal, lang)}</h2>
-          {app.privacyUrl && (
-            <p>
-              <a href={app.privacyUrl} rel="noopener" target="_blank">{t(ui.privacy, lang)}</a>
-            </p>
+          {hasLegal ? (
+            <>
+              <ul class="legal-links">
+                <li><a href={sitePath(app.slug, lang, 'privacy', 'play')}>{t(ui.privacy, lang)}</a></li>
+                <li><a href={sitePath(app.slug, lang, 'sdk', 'play')}>{t(ui.sdkList, lang)}</a></li>
+              </ul>
+              <p class="note">
+                {t(ui.chinaVersion, lang)}{sep}
+                <a href={sitePath(app.slug, lang, 'privacy', 'china')}>{t(ui.privacy, lang)}</a> ·
+                <a href={sitePath(app.slug, lang, 'sdk', 'china')}>{t(ui.sdkList, lang)}</a>
+              </p>
+            </>
+          ) : (
+            app.privacyUrl && (
+              <p>
+                <a href={app.privacyUrl} rel="noopener" target="_blank">{t(ui.privacy, lang)}</a>
+              </p>
+            )
           )}
           <p class="note" style="margin:0">
-            {t(ui.contactTitle, lang)}{lang === 'en' ? ': ' : '：'}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            {t(ui.contactTitle, lang)}{sep}<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           </p>
         </div>
       </aside>

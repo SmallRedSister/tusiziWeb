@@ -1,0 +1,47 @@
+---
+// 官网上的隐私政策和 SDK 清单。源文件和写法见 src/legal.ts。
+import Base from '../../../../../layouts/Base.astro';
+import { langs, ui, t, type Lang } from '../../../../../i18n';
+import { apps } from '../../../../../data/apps';
+import { channels, docs, legalApps, renderLegal, sitePath, type Channel, type Doc } from '../../../../../legal';
+
+export function getStaticPaths() {
+  return legalApps.flatMap((slug) =>
+    langs.flatMap((lang) =>
+      docs.flatMap((doc) =>
+        channels.map((channel) => ({
+          params: { lang, slug, doc, channel: channel === 'china' ? 'china' : undefined },
+          props: { channel },
+        })),
+      ),
+    ),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.slug as string;
+const doc = Astro.params.doc as Doc;
+const { channel } = Astro.props as { channel: Channel };
+const app = apps.find((a) => a.slug === slug)!;
+const page = renderLegal(slug, lang, doc, channel, 'site');
+const other: Channel = channel === 'china' ? 'play' : 'china';
+const versionName = (c: Channel) => t(c === 'china' ? ui.chinaVersion : ui.playVersion, lang);
+const sep = lang === 'en' ? ': ' : '：';
+const path = sitePath(slug, lang, doc, channel).replace(`/${lang}/`, '');
+---
+
+<Base lang={lang} title={page.title} description={page.title} path={path}>
+  <div class="wrap section legal">
+    <p class="crumb"><a href={`/${lang}/apps/${slug}/`}>← {t(app.name, lang)}</a></p>
+    <h1>{page.title}</h1>
+    <p class="note">{t(ui.updated, lang)}{sep}{page.updated}</p>
+    <div class="panel version">
+      <p>{t(ui.versionNote, lang)}</p>
+      <p style="margin:0">
+        {t(ui.thisPage, lang)}{sep}<strong>{versionName(channel)}</strong> ·
+        {t(ui.otherVersion, lang)}{sep}<a href={sitePath(slug, lang, doc, other)}>{versionName(other)}</a>
+      </p>
+    </div>
+    <article class="prose" set:html={page.html} />
+  </div>
+</Base>

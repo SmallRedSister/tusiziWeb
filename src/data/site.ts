@@ -21,3 +21,8 @@ export const about: { title: Text; paragraphs: Text[] } = {
     },
   ],
 };
+
+/** ICP 备案号。已备案网站必须在首页底部显示，并链接到工信部备案系统，不要删。 */
+export const icp = { number: '黔ICP备2021005553号-1', url: 'https://beian.miit.gov.cn/' };
+
+export const slogan: Text = { 'zh-hans': '做小、做少、做慢', 'zh-hant': '做小、做少、做慢', en: 'Small, few, slow' };

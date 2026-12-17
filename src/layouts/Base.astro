@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { langs, htmlLang, langLabel, ui, t, type Lang } from '../i18n';
+import { icp, slogan } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -75,6 +76,10 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap">
         <p>© {year} {t(ui.company, lang)} · {t(ui.allRights, lang)}</p>
+        <p class="footer-meta">
+          <span>{t(slogan, lang)} ♡</span>
+          <a href={icp.url} rel="noopener" target="_blank">{icp.number}</a>
+        </p>
       </div>
     </footer>
 

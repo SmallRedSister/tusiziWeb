@@ -33,6 +33,8 @@ th{white-space:nowrap}
 export const GET: APIRoute = ({ params }) => {
   const lang = params.lang as Lang;
   const doc = renderLegal(params.app!, lang, params.doc as Doc, params.channel as Channel, 'embed');
+  // Cloudflare 的“邮箱混淆”会把邮箱改成要靠脚本解码的链接，App 里脚本加载不了。用 email_off 让它跳过。
+  const body = doc.html.replace(/<a href="mailto:[^"]+">[^<]+<\/a>/g, (m) => `<!--email_off-->${m}<!--/email_off-->`);
   const sep = lang === 'en' ? ': ' : '：';
   const html = `<!doctype html>
 <html lang="${htmlLang[lang]}">
@@ -48,7 +50,7 @@ export const GET: APIRoute = ({ params }) => {
 <body>
 <h1>${doc.title}</h1>
 <p class="updated">${t(ui.updated, lang)}${sep}${doc.updated}</p>
-${doc.html}
+${body}
 </body>
 </html>
 `;

@@ -3,14 +3,14 @@
 import Base from '../../../../../layouts/Base.astro';
 import { langs, ui, t, type Lang } from '../../../../../i18n';
 import { apps } from '../../../../../data/apps';
-import { channels, docs, legalApps, renderLegal, sitePath, type Channel, type Doc } from '../../../../../legal';
+import { channelsOf, docs, legalApps, renderLegal, sitePath, type Channel, type Doc } from '../../../../../legal';
 
 export function getStaticPaths() {
   return legalApps.flatMap((slug) =>
     langs.flatMap((lang) =>
       docs.flatMap((doc) =>
-        channels.map((channel) => ({
-          params: { lang, slug, doc, channel: channel === 'china' ? 'china' : undefined },
+        channelsOf(slug).map((channel) => ({
+          params: { lang, slug, doc, channel: channel === 'play' ? undefined : channel },
           props: { channel },
         })),
       ),
@@ -24,8 +24,8 @@ const doc = Astro.params.doc as Doc;
 const { channel } = Astro.props as { channel: Channel };
 const app = apps.find((a) => a.slug === slug)!;
 const page = renderLegal(slug, lang, doc, channel, 'site');
-const other: Channel = channel === 'china' ? 'play' : 'china';
-const versionName = (c: Channel) => t(c === 'china' ? ui.chinaVersion : ui.playVersion, lang);
+const others = channelsOf(slug).filter((c) => c !== channel);
+const versionName = (c: Channel) => t({ play: ui.playVersion, china: ui.chinaVersion, ios: ui.iosVersion }[c], lang);
 const sep = lang === 'en' ? ': ' : '：';
 const path = sitePath(slug, lang, doc, channel).replace(`/${lang}/`, '');
 ---
@@ -39,7 +39,7 @@ const path = sitePath(slug, lang, doc, channel).replace(`/${lang}/`, '');
       <p>{t(ui.versionNote, lang)}</p>
       <p style="margin:0">
         {t(ui.thisPage, lang)}{sep}<strong>{versionName(channel)}</strong> ·
-        {t(ui.otherVersion, lang)}{sep}<a href={sitePath(slug, lang, doc, other)}>{versionName(other)}</a>
+        {t(ui.otherVersion, lang)}{sep}{others.map((c, i) => <>{i > 0 && ' · '}<a href={sitePath(slug, lang, doc, c)}>{versionName(c)}</a></>)}
       </p>
     </div>
     <article class="prose" set:html={page.html} />

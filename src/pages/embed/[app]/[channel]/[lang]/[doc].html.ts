@@ -1,12 +1,12 @@
 // App 内置版：没有导航和页脚的独立 HTML，链接互相指向同目录的 privacy.html / sdk.html。
-// StarMap 里运行 ./gradlew syncLegal 会把这些文件下载到 app/src/<渠道>/assets/legal/<语言>/。
+// StarMap 里运行 ./gradlew syncLegal 会把这些文件下载到 app/src/<渠道>/assets/legal/<语言>/，iOS 版在 iosApp/Config/legal/<语言>/。
 import type { APIRoute } from 'astro';
 import { htmlLang, langs, ui, t, type Lang } from '../../../../../i18n';
-import { channels, docs, legalApps, renderLegal, type Channel, type Doc } from '../../../../../legal';
+import { channelsOf, docs, legalApps, renderLegal, type Channel, type Doc } from '../../../../../legal';
 
 export function getStaticPaths() {
   return legalApps.flatMap((app) =>
-    channels.flatMap((channel) => langs.flatMap((lang) => docs.map((doc) => ({ params: { app, channel, lang, doc } })))),
+    channelsOf(app).flatMap((channel) => langs.flatMap((lang) => docs.map((doc) => ({ params: { app, channel, lang, doc } })))),
   );
 }
 

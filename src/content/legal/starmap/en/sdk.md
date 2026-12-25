@@ -1,6 +1,6 @@
 ---
 title: Star Map Third-Party SDK List
-updated: 2026-12-17
+updated: 2026-12-26
 ---
 
 Star Map uses the third-party software development kits (SDKs) below to provide its features and keep the app stable. A third-party SDK may change how it handles data after an update or policy change; its own documentation is authoritative. For how the app handles your information, see the [privacy policy]({{privacy}}).
@@ -44,7 +44,7 @@ These components run only on your phone and do not collect personal information 
 |---|---|---|---|
 | Android Jetpack (AndroidX) | Google | UI, lifecycle, navigation and background work (WorkManager, for scheduled picture downloads) | https://developer.android.com/jetpack |
 | Material Components | Google | UI components | https://github.com/material-components/material-components-android |
-| Kotlin, kotlinx.coroutines | JetBrains | Language and coroutines | https://kotlinlang.org |
+| Kotlin, kotlinx.coroutines, kotlinx.serialization | JetBrains | Language and coroutines | https://kotlinlang.org |
 | Hilt (Dagger) | Google | Dependency injection | https://github.com/google/dagger |
 | OkHttp, Okio, Retrofit, Moshi | Square | Networking and data parsing | https://square.github.io |
 | Gson | Google | Data parsing | https://github.com/google/gson |

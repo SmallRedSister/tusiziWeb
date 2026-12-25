@@ -1,11 +1,12 @@
 // 应用的法律文档：src/content/legal/<应用>/<语言>/<文档>.md 是唯一的源文件。
 // 同一份源文件生成两样东西：
-//   1. 官网页面  /<语言>/apps/<应用>/<文档>/（Google Play 版）和 …/<文档>/china/（国内商店版）
+//   1. 官网页面  /<语言>/apps/<应用>/<文档>/（Google Play 版）、…/<文档>/china/（国内商店版）、…/<文档>/ios/（App Store 版）
 //   2. App 内置版 /embed/<应用>/<渠道>/<语言>/<文档>.html，App 用 ./gradlew syncLegal 拉进 assets
 //
 // 源文件写法：
 //   <!-- china --> … <!-- /china -->   只在国内版出现（可以在一行中间用）
 //   <!-- play --> … <!-- /play -->     只在 Google Play 版出现
+//   privacy.ios.md、sdk.ios.md         iOS 版和 Android 版差别大，单独写一份；有这种文件的应用才有 iOS 版
 //   {{email}} {{site}}                 联系邮箱、官网
 //   {{privacy}} {{sdk}}                指向同一渠道、同一语言的另一份文档
 
@@ -13,7 +14,7 @@ import { marked } from 'marked';
 import { contactEmail } from './data/site';
 import { langs, type Lang } from './i18n';
 
-export const channels = ['play', 'china'] as const;
+export const channels = ['play', 'china', 'ios'] as const;
 export type Channel = (typeof channels)[number];
 export const docs = ['privacy', 'sdk'] as const;
 export type Doc = (typeof docs)[number];
@@ -24,20 +25,28 @@ const sources = import.meta.glob('./content/legal/*/*/*.md', {
   eager: true,
 }) as Record<string, string>;
 
-type Parsed = { app: string; lang: Lang; doc: Doc; raw: string };
+type Parsed = { app: string; lang: Lang; doc: Doc; channel?: Channel; raw: string };
 
 const parsed: Parsed[] = Object.entries(sources).map(([path, raw]) => {
   const [, , , app, lang, file] = path.split('/');
-  return { app, lang: lang as Lang, doc: file.replace(/\.md$/, '') as Doc, raw };
+  const [doc, channel] = file.replace(/\.md$/, '').split('.');
+  return { app, lang: lang as Lang, doc: doc as Doc, channel: channel as Channel | undefined, raw };
 });
 
 /** 有法律文档的应用。少了某种语言或某份文档时直接构建失败，避免线上缺页。 */
 export const legalApps = [...new Set(parsed.map((p) => p.app))];
+
+/** 这个应用有哪几个版本的文档。写了 *.ios.md 的才有 iOS 版。 */
+export const channelsOf = (app: string): Channel[] =>
+  channels.filter((c) => c !== 'ios' || parsed.some((p) => p.app === app && p.channel === c));
+
 for (const app of legalApps) {
-  for (const lang of langs) {
-    for (const doc of docs) {
-      if (!parsed.some((p) => p.app === app && p.lang === lang && p.doc === doc)) {
-        throw new Error(`缺少法律文档：src/content/legal/${app}/${lang}/${doc}.md`);
+  for (const channel of [undefined, ...(channelsOf(app).includes('ios') ? (['ios'] as const) : [])]) {
+    for (const lang of langs) {
+      for (const doc of docs) {
+        if (!parsed.some((p) => p.app === app && p.lang === lang && p.doc === doc && p.channel === channel)) {
+          throw new Error(`缺少法律文档：src/content/legal/${app}/${lang}/${doc}${channel ? `.${channel}` : ''}.md`);
+        }
       }
     }
   }
@@ -47,13 +56,14 @@ export type LegalDoc = { title: string; updated: string; html: string };
 
 export type LinkStyle = 'site' | 'embed';
 
-/** 官网上的地址。Google Play 版不带后缀，国内版加 china/。 */
+/** 官网上的地址。Google Play 版不带后缀，国内版加 china/，App Store 版加 ios/。 */
 export function sitePath(app: string, lang: Lang, doc: Doc, channel: Channel) {
-  return `/${lang}/apps/${app}/${doc}/${channel === 'china' ? 'china/' : ''}`;
+  return `/${lang}/apps/${app}/${doc}/${channel === 'play' ? '' : `${channel}/`}`;
 }
 
 export function renderLegal(app: string, lang: Lang, doc: Doc, channel: Channel, links: LinkStyle): LegalDoc {
-  const source = parsed.find((p) => p.app === app && p.lang === lang && p.doc === doc);
+  const own = (c?: Channel) => parsed.find((p) => p.app === app && p.lang === lang && p.doc === doc && p.channel === c);
+  const source = own(channel) ?? own();
   if (!source) throw new Error(`no legal doc ${app}/${lang}/${doc}`);
 
   const match = source.raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -65,11 +75,11 @@ export function renderLegal(app: string, lang: Lang, doc: Doc, channel: Channel,
     }),
   );
 
-  const other = channel === 'china' ? 'play' : 'china';
-  let body = match[2]
-    // 去掉另一个渠道的段落，保留本渠道的内容
-    .replace(new RegExp(`<!-- ${other} -->[\\s\\S]*?<!-- /${other} -->\\n?`, 'g'), '')
-    .replace(new RegExp(`<!-- /?${channel} -->\\n?`, 'g'), '');
+  let body = match[2].replace(new RegExp(`<!-- /?${channel} -->\\n?`, 'g'), '');
+  // 去掉其他渠道的段落，保留本渠道的内容
+  for (const other of channels) {
+    if (other !== channel) body = body.replace(new RegExp(`<!-- ${other} -->[\\s\\S]*?<!-- /${other} -->\\n?`, 'g'), '');
+  }
 
   const link = (target: Doc) =>
     links === 'embed' ? `${target}.html` : sitePath(app, lang, target, channel);

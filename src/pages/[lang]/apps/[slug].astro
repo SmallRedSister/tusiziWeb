@@ -4,7 +4,7 @@ import AppVisual from '../../../components/AppVisual.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import { langs, ui, t, type Lang } from '../../../i18n';
 import { apps, type App } from '../../../data/apps';
-import { legalApps, sitePath } from '../../../legal';
+import { channelsOf, legalApps, sitePath } from '../../../legal';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => apps.map((app) => ({ params: { lang, slug: app.slug }, props: { app } })));
@@ -65,11 +65,13 @@ const light = app.slug === 'sakura';
                 <li><a href={sitePath(app.slug, lang, 'privacy', 'play')}>{t(ui.privacy, lang)}</a></li>
                 <li><a href={sitePath(app.slug, lang, 'sdk', 'play')}>{t(ui.sdkList, lang)}</a></li>
               </ul>
-              <p class="note" style="margin:0">
-                {t(ui.chinaVersion, lang)}{sep}
-                <a href={sitePath(app.slug, lang, 'privacy', 'china')}>{t(ui.privacy, lang)}</a> ·
-                <a href={sitePath(app.slug, lang, 'sdk', 'china')}>{t(ui.sdkList, lang)}</a>
-              </p>
+              {channelsOf(app.slug).filter((c) => c !== 'play').map((c) => (
+                <p class="note" style="margin:0">
+                  {t(c === 'china' ? ui.chinaVersion : ui.iosVersion, lang)}{sep}
+                  <a href={sitePath(app.slug, lang, 'privacy', c)}>{t(ui.privacy, lang)}</a> ·
+                  <a href={sitePath(app.slug, lang, 'sdk', c)}>{t(ui.sdkList, lang)}</a>
+                </p>
+              ))}
             </>
           ) : (
             app.privacyUrl && (

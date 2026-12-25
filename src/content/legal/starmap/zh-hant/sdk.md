@@ -1,6 +1,6 @@
 ---
 title: 星地圖第三方 SDK 清單
-updated: 2026-12-17
+updated: 2026-12-26
 ---
 
 為了實現功能和確保應用穩定執行，星地圖接入了以下第三方軟體開發套件（SDK）。第三方 SDK 可能因版本升級、政策調整等原因改變其資料處理方式，請以其官方說明為準。本應用如何處理您的資訊，見[隱私政策]({{privacy}})。
@@ -44,7 +44,7 @@ updated: 2026-12-17
 |---|---|---|---|
 | Android Jetpack（AndroidX） | Google | 介面、生命週期、導覽、背景任務（WorkManager，用於天文圖定時下載）等基礎元件 | https://developer.android.com/jetpack |
 | Material Components | Google | 介面元件 | https://github.com/material-components/material-components-android |
-| Kotlin、kotlinx.coroutines | JetBrains | 程式語言與協程 | https://kotlinlang.org |
+| Kotlin、kotlinx.coroutines、kotlinx.serialization | JetBrains | 程式語言、協程與資料解析 | https://kotlinlang.org |
 | Hilt（Dagger） | Google | 依賴注入 | https://github.com/google/dagger |
 | OkHttp、Okio、Retrofit、Moshi | Square | 網路請求與資料解析 | https://square.github.io |
 | Gson | Google | 資料解析 | https://github.com/google/gson |

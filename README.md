@@ -33,6 +33,7 @@ npm run preview    # 预览 dist/
 - `/` 按用户上次选的语言或浏览器语言，跳到 `/zh-hans/`、`/zh-hant/` 或 `/en/`
 - `/<语言>/apps/<应用>/` 应用页，`/<语言>/about/` 关于我们
 - `/sakura/` 樱花日语分享下载页，原样放在 `public/sakura/`，不套站点模板
+- `/imagicanvas/<en|zh>/` 画想家的隐私政策、用户协议和技术支持页，原样放在 `public/imagicanvas/`，不套站点模板。两家应用商店后台填的就是这些网址，**不要删**。源文件在 PaintingBoard 仓库的 `docs/site/imagicanvas/`，改完复制过来
 - `/app-ads.txt` AdMob 验证文件，**不要删**
 - `public/CNAME` 自定义域名，**不要删**
 - 旧 Hexo 文章网址（如 `/2021/06/23/星地图/`）会跳到对应的新应用页，映射在 `src/pages/[...old].astro`

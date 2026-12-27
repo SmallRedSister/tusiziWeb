@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { langs, htmlLang, langLabel, ui, t, type Lang } from '../i18n';
 import { icp, slogan, contactEmail } from '../data/site';
 import { apps } from '../data/apps';
-import { legalApps, sitePath } from '../legal';
+import { channelsOf, legalApps, sitePath } from '../legal';
 
 interface Props {
   lang: Lang;
@@ -121,7 +121,7 @@ const nav = [
             {
               apps.map((app) =>
                 legalApps.includes(app.slug) ? (
-                  <li><a href={sitePath(app.slug, lang, 'privacy', 'play')}>{t(app.name, lang)} · {t(ui.privacy, lang)}</a></li>
+                  <li><a href={sitePath(app.slug, lang, 'privacy', channelsOf(app.slug)[0])}>{t(app.name, lang)} · {t(ui.privacy, lang)}{channelsOf(app.slug)[0] === 'ios' && ' (iOS)'}</a></li>
                 ) : app.privacyUrl ? (
                   <li><a href={app.privacyUrl} rel="noopener" target="_blank">{t(app.name, lang)} · {t(ui.privacy, lang)}</a></li>
                 ) : null,

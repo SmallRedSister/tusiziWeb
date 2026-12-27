@@ -67,6 +67,7 @@ export const ui = {
     en: 'For app support, partnerships or copyright matters, email us.',
   },
   allRights: { 'zh-hans': '保留所有权利', 'zh-hant': '保留所有權利', en: 'All rights reserved' },
+  terms: { 'zh-hans': '用户协议', 'zh-hant': '使用者協議', en: 'Terms of use' },
   sdkList: { 'zh-hans': '第三方 SDK 清单', 'zh-hant': '第三方 SDK 清單', en: 'Third-party SDK list' },
   updated: { 'zh-hans': '更新日期', 'zh-hant': '更新日期', en: 'Last updated' },
   playVersion: {

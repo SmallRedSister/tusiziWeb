@@ -1,12 +1,13 @@
 // App 内置版：没有导航和页脚的独立 HTML，链接互相指向同目录的 privacy.html / sdk.html。
 // StarMap 里运行 ./gradlew syncLegal 会把这些文件下载到 app/src/<渠道>/assets/legal/<语言>/，iOS 版在 iosApp/Config/legal/<语言>/。
+// WorldEnglish 只有 iOS 版用，运行 python3 iosApp/scripts/sync_legal.py，放在 iosApp/Config/legal/。
 import type { APIRoute } from 'astro';
 import { htmlLang, langs, ui, t, type Lang } from '../../../../../i18n';
-import { channelsOf, docs, legalApps, renderLegal, type Channel, type Doc } from '../../../../../legal';
+import { channelsOf, docsOf, legalApps, renderLegal, type Channel, type Doc } from '../../../../../legal';
 
 export function getStaticPaths() {
   return legalApps.flatMap((app) =>
-    channelsOf(app).flatMap((channel) => langs.flatMap((lang) => docs.map((doc) => ({ params: { app, channel, lang, doc } })))),
+    channelsOf(app).flatMap((channel) => langs.flatMap((lang) => docsOf(app).map((doc) => ({ params: { app, channel, lang, doc } })))),
   );
 }
 
@@ -43,7 +44,7 @@ export const GET: APIRoute = ({ params }) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="legal-version" content="${doc.updated}">
-<!-- 由 tusizi.net 根据 src/content/legal 生成，不要在 App 里手改；改源文件后运行 ./gradlew syncLegal -->
+<!-- 由 tusizi.net 根据 src/content/legal 生成，不要在 App 里手改；改源文件后运行 ${params.app === 'english' ? 'python3 iosApp/scripts/sync_legal.py' : './gradlew syncLegal'} -->
 <title>${doc.title}</title>
 <style>${css}</style>
 </head>

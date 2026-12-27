@@ -7,8 +7,9 @@
 //   <!-- china --> … <!-- /china -->   只在国内版出现（可以在一行中间用）
 //   <!-- play --> … <!-- /play -->     只在 Google Play 版出现
 //   privacy.ios.md、sdk.ios.md         iOS 版和 Android 版差别大，单独写一份；有这种文件的应用才有 iOS 版
+//   terms.md、terms.ios.md             用户协议，可以没有
 //   {{email}} {{site}}                 联系邮箱、官网
-//   {{privacy}} {{sdk}}                指向同一渠道、同一语言的另一份文档
+//   {{privacy}} {{sdk}} {{terms}}      指向同一渠道、同一语言的另一份文档
 
 import { marked } from 'marked';
 import { contactEmail } from './data/site';
@@ -16,7 +17,7 @@ import { langs, type Lang } from './i18n';
 
 export const channels = ['play', 'china', 'ios'] as const;
 export type Channel = (typeof channels)[number];
-export const docs = ['privacy', 'sdk'] as const;
+const docs = ['privacy', 'sdk', 'terms'] as const;
 export type Doc = (typeof docs)[number];
 
 const sources = import.meta.glob('./content/legal/*/*/*.md', {
@@ -36,14 +37,18 @@ const parsed: Parsed[] = Object.entries(sources).map(([path, raw]) => {
 /** 有法律文档的应用。少了某种语言或某份文档时直接构建失败，避免线上缺页。 */
 export const legalApps = [...new Set(parsed.map((p) => p.app))];
 
-/** 这个应用有哪几个版本的文档。写了 *.ios.md 的才有 iOS 版。 */
+/** 这个应用有哪几个版本的文档。写了 *.ios.md 的才有 iOS 版，写了不带后缀的才有 Google Play 版和国内版。 */
 export const channelsOf = (app: string): Channel[] =>
-  channels.filter((c) => c !== 'ios' || parsed.some((p) => p.app === app && p.channel === c));
+  channels.filter((c) => parsed.some((p) => p.app === app && p.channel === (c === 'ios' ? c : undefined)));
+
+/** 这个应用有哪几份文档。隐私政策和 SDK 清单一定要有，用户协议可以没有。 */
+export const docsOf = (app: string): Doc[] =>
+  docs.filter((doc) => doc !== 'terms' || parsed.some((p) => p.app === app && p.doc === doc));
 
 for (const app of legalApps) {
-  for (const channel of [undefined, ...(channelsOf(app).includes('ios') ? (['ios'] as const) : [])]) {
+  for (const channel of new Set(channelsOf(app).map((c) => (c === 'ios' ? c : undefined)))) {
     for (const lang of langs) {
-      for (const doc of docs) {
+      for (const doc of docsOf(app)) {
         if (!parsed.some((p) => p.app === app && p.lang === lang && p.doc === doc && p.channel === channel)) {
           throw new Error(`缺少法律文档：src/content/legal/${app}/${lang}/${doc}${channel ? `.${channel}` : ''}.md`);
         }
@@ -87,7 +92,8 @@ export function renderLegal(app: string, lang: Lang, doc: Doc, channel: Channel,
     .replaceAll('{{email}}', `[${contactEmail}](mailto:${contactEmail})`)
     .replaceAll('{{site}}', '[https://tusizi.net](https://tusizi.net)')
     .replaceAll('{{privacy}}', link('privacy'))
-    .replaceAll('{{sdk}}', link('sdk'));
+    .replaceAll('{{sdk}}', link('sdk'))
+    .replaceAll('{{terms}}', link('terms'));
 
   let html = marked.parse(body, { async: false, gfm: true }) as string;
   // 纯文字网址由 GFM 自动变成链接。表格包一层，窄屏可以横向滚动

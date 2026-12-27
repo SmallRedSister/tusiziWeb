@@ -22,7 +22,7 @@ npm run preview    # 预览 dist/
 | 导航、按钮、标题等界面文字 | `src/i18n.ts` 里的 `ui` |
 | 样式 | `src/styles/global.css` |
 | 应用图标 | `public/img/apps/` |
-| 隐私政策、第三方 SDK 清单 | `src/content/legal/<应用>/<语言>/privacy.md`、`sdk.md`，见下面「法律文档」 |
+| 隐私政策、第三方 SDK 清单、用户协议 | `src/content/legal/<应用>/<语言>/privacy.md`、`sdk.md`、`terms.md`，见下面「法律文档」 |
 
 每段文字都要写三种语言（`zh-hans`、`zh-hant`、`en`），漏了一种构建会报类型错误。
 
@@ -42,8 +42,9 @@ npm run preview    # 预览 dist/
 `src/content/legal/<应用>/<语言>/` 下的 Markdown 是**唯一的源文件**，官网页面和 App 内置文件都从它生成，不要在 App 里另写一份。
 
 - 同一份文件里用 `<!-- china --> … <!-- /china -->`、`<!-- play --> … <!-- /play -->` 区分国内商店版和 Google Play 版，可以在一行中间用
-- iOS 版（App Store）和 Android 版差别大，单独写在 `privacy.ios.md`、`sdk.ios.md`，三种语言都要有
-- `{{email}}`、`{{site}}` 是联系邮箱和官网；`{{privacy}}`、`{{sdk}}` 指向同一版本的另一份文档
+- iOS 版（App Store）和 Android 版差别大，单独写在 `privacy.ios.md`、`sdk.ios.md`，三种语言都要有。只写了 `*.ios.md` 的应用（世说英语）只生成 iOS 版
+- 用户协议 `terms.md`、`terms.ios.md` 可以没有；写了就三种语言都要有
+- `{{email}}`、`{{site}}` 是联系邮箱和官网；`{{privacy}}`、`{{sdk}}`、`{{terms}}` 指向同一版本的另一份文档
 - 改内容时同时改 `updated:` 日期，三种语言都要改
 - 少了某种语言或某份文档，构建会直接失败
 
@@ -54,12 +55,13 @@ npm run preview    # 预览 dist/
 | 官网页面 | `/<语言>/apps/<应用>/privacy/` | `/<语言>/apps/<应用>/privacy/china/` | `/<语言>/apps/<应用>/privacy/ios/` |
 | App 内置版 | `/embed/<应用>/play/<语言>/privacy.html` | `/embed/<应用>/china/<语言>/privacy.html` | `/embed/<应用>/ios/<语言>/privacy.html` |
 
-SDK 清单把 `privacy` 换成 `sdk`。
+SDK 清单把 `privacy` 换成 `sdk`，用户协议换成 `terms`。
 
 改完的流程：
 
 1. 推送到 master，等自动部署完成
 2. 在 StarMap 里运行 `./gradlew syncLegal`，把 App 内置版下载到 `app/src/<渠道>/assets/legal/<语言>/`，iOS 版放在 `iosApp/Config/legal/<语言>/`（只同步 iOS 加 `-PlegalChannels=ios`）
+   世说英语的代号是 `english`，在 WorldEnglish 里运行 `python3 iosApp/scripts/sync_legal.py`，放在 `iosApp/Config/legal/`
 3. 用 `git diff` 看改了什么，随下一个版本提交
 
 ## 自动部署

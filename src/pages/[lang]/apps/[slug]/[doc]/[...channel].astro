@@ -1,14 +1,14 @@
 ---
-// 官网上的隐私政策和 SDK 清单。源文件和写法见 src/legal.ts。
+// 官网上的隐私政策、SDK 清单和用户协议。源文件和写法见 src/legal.ts。
 import Base from '../../../../../layouts/Base.astro';
 import { langs, ui, t, type Lang } from '../../../../../i18n';
 import { apps } from '../../../../../data/apps';
-import { channelsOf, docs, legalApps, renderLegal, sitePath, type Channel, type Doc } from '../../../../../legal';
+import { channelsOf, docsOf, legalApps, renderLegal, sitePath, type Channel, type Doc } from '../../../../../legal';
 
 export function getStaticPaths() {
   return legalApps.flatMap((slug) =>
     langs.flatMap((lang) =>
-      docs.flatMap((doc) =>
+      docsOf(slug).flatMap((doc) =>
         channelsOf(slug).map((channel) => ({
           params: { lang, slug, doc, channel: channel === 'play' ? undefined : channel },
           props: { channel },
@@ -36,10 +36,10 @@ const path = sitePath(slug, lang, doc, channel).replace(`/${lang}/`, '');
     <h1>{page.title}</h1>
     <p class="note">{t(ui.updated, lang)}{sep}{page.updated}</p>
     <div class="panel version">
-      <p>{t(ui.versionNote, lang)}</p>
+      {others.length > 0 && <p>{t(ui.versionNote, lang)}</p>}
       <p style="margin:0">
-        {t(ui.thisPage, lang)}{sep}<strong>{versionName(channel)}</strong> ·
-        {t(ui.otherVersion, lang)}{sep}{others.map((c, i) => <>{i > 0 && ' · '}<a href={sitePath(slug, lang, doc, c)}>{versionName(c)}</a></>)}
+        {t(ui.thisPage, lang)}{sep}<strong>{versionName(channel)}</strong>{others.length > 0 && <> ·
+        {t(ui.otherVersion, lang)}{sep}</>}{others.map((c, i) => <>{i > 0 && ' · '}<a href={sitePath(slug, lang, doc, c)}>{versionName(c)}</a></>)}
       </p>
     </div>
     <article class="prose" set:html={page.html} />
